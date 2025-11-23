@@ -1,0 +1,11 @@
+from django.urls import path
+from . import views
+
+app_name = 'links'
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('analytics/', views.analytics, name='analytics'),
+    path('<str:short_code>/', views.redirect_to_original, name='redirect_to_original'),
+    path('<str:short_code>/details/', views.url_detail, name='url_detail'),
+]

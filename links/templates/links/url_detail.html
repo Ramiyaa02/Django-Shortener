@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Details - {{ url_obj.short_code }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .url-card { background: #f8f9fa; padding: 20px; border-radius: 4px; margin: 20px 0; }
+        .btn { padding: 10px 20px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🔗 URL Details</h1>
+    
+    <div class="url-card">
+        <h3>Short Code: {{ url_obj.short_code }}</h3>
+        <p><strong>Original URL:</strong> <a href="{{ url_obj.original_url }}" target="_blank">{{ url_obj.original_url }}</a></p>
+        <p><strong>Clicks:</strong> {{ url_obj.click_count }}</p>
+        <p><strong>Created:</strong> {{ url_obj.created_at|date:"M d, Y H:i" }}</p>
+        <p><strong>Short URL:</strong> <a href="{% url 'links:redirect_to_original' url_obj.short_code %}">
+            {{ request.scheme }}://{{ request.get_host }}/{{ url_obj.short_code }}
+        </a></p>
+    </div>
+
+    <div>
+        <a href="{% url 'links:home' %}" class="btn">← Back to Home</a>
+        <a href="{% url 'links:analytics' %}" class="btn">View Analytics</a>
+    </div>
+</body>
+</html>
